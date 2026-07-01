@@ -1,4 +1,5 @@
 use gdk_wayland::{WaylandDisplay, wayland_client::Proxy};
+use gdk_x11::X11Display;
 use gtk::{
     gdk::GLContext,
     glib::{self, ControlFlow, Propagation, Properties, Variant, clone, subclass::Signal},
@@ -163,6 +164,13 @@ impl WidgetImpl for Video {
                     ctx: context,
                 }),
             ];
+
+            let display = object.display();
+            if let Ok(display_wrapper) = display.downcast::<X11Display>() {
+                render_params.push(RenderParam::X11Display(
+                    unsafe { display_wrapper.xdisplay() } as *const c_void,
+                ));
+            }
 
             let display = object.display();
             if let Ok(display) = display.downcast::<WaylandDisplay>()

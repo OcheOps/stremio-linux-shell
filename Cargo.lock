@@ -1007,9 +1007,9 @@ dependencies = [
 
 [[package]]
 name = "gdk4-x11"
-version = "0.11.0"
+version = "0.11.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13a00e4c617d6570633e44ba3ff221350669edf6cf3447a40f882dfb6f1dfdc3"
+checksum = "9d892b4cf5a07e90e1390e93cd792975746c68b59f790a2de9e96ce77211ea9a"
 dependencies = [
  "gdk4",
  "gdk4-x11-sys",
@@ -2629,6 +2629,7 @@ dependencies = [
  "epoxy",
  "flume",
  "gdk4-wayland",
+ "gdk4-x11",
  "gettext-rs",
  "gtk4",
  "image",
